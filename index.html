@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Login Sekolah Premium</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+    body{
+      background: linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+      color:white;
+      height:100vh;
+      overflow:hidden;
+    }
+
+    .screen{
+      display:none;
+      width:100vw;
+      height:100vh;
+      padding:20px;
+    }
+
+    .active{display:block;}
+
+    .container{
+      max-width:420px;
+      margin:auto;
+      margin-top:20px;
+      background:rgba(255,255,255,0.08);
+      padding:20px;
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+    }
+
+    input,select{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border-radius:10px;
+      border:none;
+      outline:none;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      background:white;
+      color:#1e3a8a;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    button:hover{background:#dbeafe;}
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      padding:15px;
+      border-radius:15px;
+      margin-top:10px;
+    }
+
+    .hidden{display:none;}
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="screen active" id="loginScreen">
+  <div class="container">
+    <h2>🏫 Sistem Login Sekolah</h2>
+
+    <select id="type">
+      <option value="pelawat">Pelawat</option>
+      <option value="pengetua">Pengetua</option>
+    </select>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p style="font-size:12px;margin-top:10px">
+      Pelawat: password <b>pelawat</b><br>
+      Pengetua: rizq / ehamad / alif | password <b>pengetua</b>
+    </p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="screen" id="menuScreen">
+  <div class="container">
+    <h2>📊 Dashboard Sekolah</h2>
+
+    <button onclick="show('visitor')">📋 Daftar Pelawat</button>
+    <button onclick="show('food')">🍔 Order Makanan</button>
+    <button onclick="show('map')">🗺️ Peta Sekolah</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- PELAWAT -->
+<div class="screen" id="visitor">
+  <div class="container">
+    <h2>Daftar Pelawat</h2>
+    <input placeholder="Nama">
+    <input placeholder="Tujuan">
+    <button>Hantar</button>
+    <button onclick="show('menuScreen')">Back</button>
+  </div>
+</div>
+
+<!-- FOOD -->
+<div class="screen" id="food">
+  <div class="container">
+    <h2>Makanan Kantin</h2>
+
+    <div class="card">Nasi Lemak <button onclick="order('Nasi Lemak')">Order</button></div>
+    <div class="card">Mee Goreng <button onclick="order('Mee Goreng')">Order</button></div>
+    <div class="card">Chicken Chop <button onclick="order('Chicken Chop')">Order</button></div>
+    <div class="card">Air Teh Ais <button onclick="order('Teh Ais')">Order</button></div>
+
+    <p id="msg"></p>
+    <button onclick="show('menuScreen')">Back</button>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="screen" id="map">
+  <div class="container">
+    <h2>Peta Sekolah</h2>
+    <iframe style="width:100%;height:250px;border:0;border-radius:10px;"
+    src="https://maps.google.com/maps?q=muar&t=&z=13&output=embed"></iframe>
+
+    <button onclick="show('menuScreen')">Back</button>
+  </div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function login(){
+  let type=document.getElementById('type').value;
+  let u=document.getElementById('username').value.toLowerCase();
+  let p=document.getElementById('password').value;
+
+  if(type==='pelawat' && p==='pelawat' && u!==''){
+    show('menuScreen');
+  }
+
+  if(type==='pengetua'){
+    let list=['rizq','ehamad','alif'];
+    if(list.includes(u) && p==='pengetua'){
+      show('menuScreen');
+    }else{
+      alert('Login salah');
+    }
+  }
+}
+
+function logout(){show('loginScreen');}
+
+function order(food){
+  document.getElementById('msg').innerText="Order " + food + " berjaya!";
+}
+</script>
+
+</body>
+</html>
